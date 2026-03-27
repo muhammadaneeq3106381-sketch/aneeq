@@ -11,6 +11,20 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'ejs');
 
+/**
+ * Vercel Speed Insights Configuration
+ * 
+ * Speed Insights is configured via the partial: views/partials/speed-insights.ejs
+ * To enable Speed Insights on a page, include this partial in your EJS template's <head> section:
+ * 
+ *   <%- include('partials/speed-insights') %>
+ * 
+ * This will inject the necessary tracking script that reports Web Vitals to Vercel.
+ * The script is automatically served by Vercel at /_vercel/speed-insights/script.js
+ * 
+ * For more information, visit: https://vercel.com/docs/speed-insights/quickstart
+ */
+
 // Mock data for vehicles
 const vehicles = [
     { id: 'alsvin', name: 'Alsvin', type: 'Sedan', fuel: 'Petrol', price: 'From $12,000', image: '/img/alsvin.jpg', description: 'Experience the perfect blend of style and efficiency.' },
